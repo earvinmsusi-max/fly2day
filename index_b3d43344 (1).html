@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Takeoff - Your Premium Travel Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0F172A',
+                            primary: '#1E293B',
+                            accent: '#D4AF37',
+                            accentHover: '#B5952F',
+                            light: '#F8FAFC',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'fade-in': 'fadeIn 1.2s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F8FAFC; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+        .dark .glass-panel {
+            background: rgba(30, 41, 59, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .hero-bg {
+            background-image: linear-gradient(to bottom, rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.5)), url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=2074&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .tab-active {
+            border-bottom: 3px solid #D4AF37;
+            color: #D4AF37;
+            font-weight: 600;
+        }
+        .input-group:focus-within label {
+            color: #D4AF37;
+        }
+        .input-group:focus-within i {
+            color: #D4AF37;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 bg-brand-light antialiased transition-colors duration-300 dark:bg-slate-900 dark:text-slate-100">
+
+    <!-- Header -->
+    <header class="fixed w-full top-0 z-50 transition-all duration-300 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+                    <i data-lucide="plane-takeoff" class="h-8 w-8 text-brand-accent"></i>
+                    <span class="font-serif text-2xl font-bold text-brand-dark dark:text-white tracking-tight">TAKEOFF</span>
+                </div>
+
+                <!-- Right Navigation -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <button class="flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-accent transition-colors">
+                        <i data-lucide="banknote" class="h-4 w-4"></i> SAR
+                    </button>
+                    <a href="#" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-accent transition-colors">Manage Booking</a>
+                    <button id="theme-toggle" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                        <i data-lucide="moon" class="h-5 w-5 text-slate-600 dark:text-slate-300 hidden dark:block"></i>
+                        <i data-lucide="sun" class="h-5 w-5 text-slate-600 dark:text-slate-300 block dark:hidden"></i>
+                    </button>
+                    <button class="flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-accent transition-colors">
+                        <span class="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-[10px] font-bold">ع</span>
+                        العربية
+                    </button>
+                    <a href="#" class="px-5 py-2.5 bg-brand-dark dark:bg-brand-accent text-white dark:text-brand-dark text-sm font-semibold rounded-full hover:bg-slate-800 dark:hover:bg-brand-accentHover transition-all duration-300 shadow-lg hover:shadow-xl">
+                        Login
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button class="p-2 rounded-md text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center hero-bg pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12">
+            <div class="text-center mb-10 animate-fade-in-up">
+                <h1 class="font-serif text-4xl md:text-6xl font-bold text-white mb-4 leading-tight">
+                    Hotel, Flights & <span class="text-brand-accent italic">Experiences</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-200 max-w-3xl mx-auto font-light leading-relaxed">
+                    Discover the World - Book now and let your journey begin! Experience seamless bookings, exclusive deals and our best fare Guarantee on over 900+ airlines and 600k+ hotel deals worldwide.
+                </p>
+            </div>
+
+            <!-- Booking Widget -->
+            <div class="glass-panel rounded-3xl p-6 md:p-8 max-w-5xl mx-auto animate-fade-in-up" style="animation-delay: 0.2s;">
+                <!-- Tabs -->
+                <div class="flex flex-wrap gap-6 md:gap-10 mb-8 border-b border-slate-200 dark:border-slate-700 pb-2">
+                    <button class="tab-active flex items-center gap-2 pb-3 text-sm md:text-base transition-all">
+                        <i data-lucide="plane" class="h-5 w-5"></i> Flights
+                    </button>
+                    <button class="flex items-center gap-2 pb-3 text-slate-500 dark:text-slate-400 hover:text-brand-accent text-sm md:text-base transition-all">
+                        <i data-lucide="building-2" class="h-5 w-5"></i> Hotels
+                    </button>
+                    <button class="flex items-center gap-2 pb-3 text-slate-500 dark:text-slate-400 hover:text-brand-accent text-sm md:text-base transition-all">
+                        <i data-lucide="palmtree" class="h-5 w-5"></i> Holidays
+                    </button>
+                    <button class="flex items-center gap-2 pb-3 text-slate-500 dark:text-slate-400 hover:text-brand-accent text-sm md:text-base transition-all">
+                        <i data-lucide="car" class="h-5 w-5"></i> Car Transfer
+                    </button</button>
+                </div>
+
+                <!-- Trip Type & Class -->
+                <div class="flex flex-wrap items-center gap-4 mb-6">
+                    <div class="flex bg-slate-100 dark:bg-slate-800 rounded-full p-1">
+                        <button class="px-4 py-1.5 rounded-full bg-white dark:bg-slate-700 text-sm font-semibold shadow-sm text-brand-dark dark:text-white">One Way</button>
+                        <button class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-brand-dark dark:hover:text-white transition-colors">Round-Trip</button>
+                    </div>
+                    <div class="relative group">
+                        <button class="flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-300 hover:border-brand-accent transition-colors">
+                            <i data-lucide="armchair" class="h-4 w-4"></i> Economy
+                            <i data-lucide="chevron-down" class="h-4 w-4"></i>
+                        </button>
+                    </div>
+                    <div class="relative group">
+                        <button class="flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-300 hover:border-brand-accent transition-colors">
+                            <i data-lucide="users" class="h-4 w-4"></i> 1 Guest
+                            <i data-lucide="chevron-down" class="h-4 w-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Input Fields -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                    <!-- From -->
+                    <div class="md:col-span-3 input-group">
+                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">From</label>
+                        <div class="relative">
+                            <i data-lucide="map-pin" class="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400 transition-colors"></i>
+                            <input type="text" placeholder="Where you want to fly from?" class="w-full pl-10 pr-4 py-3.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-accent/20 focus:border-brand-accent transition-all dark:text-white">
+                        </div>
+                    </div>
+
+                    <!-- Swap Icon -->
+                    <div class="md:col-span-1 flex justify-center pb-3">
+                        <button class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-accent hover:text-white transition-all duration-300 shadow-sm">
+                            <i data-lucide="arrow-left-right" class="h-4 w-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- To -->
+                    <div class="md:col-span-3 input-group">
+                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">To</label>
+                        <div class="relative">
+                            <i data-lucide="map-pin" class="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400 transition-colors"></i>
+                            <input type="text" placeholder="Where you want to fly to?" class="w-full pl-10 pr-4 py-3.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-accent/20 focus:border-brand-accent transition-all dark:text-white">
+                        </div>
+                    </div>
+
+                    <!-- Dates -->
+                    <div class="md:col-span-3 input-group">
+                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Departure</label>
+                        <div class="relative">
+                            <i data-lucide="calendar" class="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400 transition-colors"></i>
+                            <input type="text" value="13 Jun" class="w-full pl-10 pr-4 py-3.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-accent/20 focus:border-brand-accent transition-all dark:text-white">
+                        </div>
+                    </div>
+
+                    <!-- Search Button -->
+                    <div class="md:col-span-2">
+                        <button class="w-full py-3.5 bg-brand-accent hover:bg-brand-accentHover text-white font-bold rounded-xl shadow-lg hover:shadow-brand-accent/30 transition-all duration-300 flex items-center justify-center gap-2 transform hover:-translate-y-0.5">
+                            <i data-lucide="search" class="h-5 w-5"></i>
+                            Search
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Return Date & Guests (Secondary Row) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 pt-4 border-t border-slate-200 dark:border-slate-700">
+                    <div class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 cursor-pointer hover:text-brand-accent transition-colors">
+                        <i data-lucide="plus-circle" class="h-4 w-4"></i>
+                        <span>Add Return</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 cursor-pointer hover:text-brand-accent transition-colors md:justify-end">
+                        <i data-lucide="users" class="h-4 w-4"></i>
+                        <span>2 Guests, 1 Room</span>
+                        <i data-lucide="chevron-down" class="h-4 w-4"></i>
+                    </div
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 text-center">
+                <div class="flex flex-col items-center group">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-accent/10 flex items-center justify-center mb-4 group-hover:bg-brand-accent group-hover:text-white transition-all duration-300 text-brand-accent">
+                        <i data-lucide="plane" class="h-7 w-7"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-brand-dark dark:text-white">900+</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Airlines Available</p>
+                </div>
+                <div class="flex flex-col items-center group">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-accent/10 flex items-center justify-center mb-4 group-hover:bg-brand-accent group-hover:text-white transition-all duration-300 text-brand-accent">
+                        <i data-lucide="building-2" class="h-7 w-7"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-brand-dark dark:text-white">600k+</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Hotels Worldwide</p>
+                </div>
+                <div class="flex flex-col items-center group">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-accent/10 flex items-center justify-center mb-4 group-hover:bg-brand-accent group-hover:text-white transition-all duration-300 text-brand-accent">
+                        <i data-lucide="award" class="h-7 w-7"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-brand-dark dark:text-white">16+ Years</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Of Expertise</p>
+                </div>
+                <div class="flex flex-col items-center group">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-accent/10 flex items-center justify-center mb-4 group-hover:bg-brand-accent group-hover:text-white transition-all duration-300 text-brand-accent">
+                        <i data-lucide="users" class="h-7 w-7"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-brand-dark dark:text-white">100k+</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Customers Served</p>
+                </div>
+                <div class="flex flex-col items-center group">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-accent/10 flex items-center justify-center mb-4 group-hover:bg-brand-accent group-hover:text-white transition-all duration-300 text-brand-accent">
+                        <i data-lucide="headphones" class="h-7 w-7"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-brand-dark dark:text-white">Superior</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Customer Support</p>
+                </div>
+                <div class="flex flex-col items-center group">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-accent/10 flex items-center justify-center mb-4 group-hover:bg-brand-accent group-hover:text-white transition-all duration-300 text-brand-accent">
+                        <i data-lucide="badge-check" class="h-7 w-7"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-brand-dark dark:text-white">Best Deal</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Guaranteed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Holiday Packages -->
+    <section class="py-20 bg-brand-light dark:bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-dark dark:text-white mb-4">Holiday Packages</h2>
+                <div class="w-20 h-1 bg-brand-accent mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Package Card 1 -->
+                <div class="group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-800">
+                    <div class="relative h-48 bg-slate-200 dark:bg-slate-800 flex items-center justify-center overflow-hidden">
+                        <i data-lucide="image" class="h-12 w-12 text-slate-400 group-hover:scale-110 transition-transform duration-500"></i>
+                        <div class="absolute inset-0 bg-brand-dark/0 group-hover:bg-brand-dark/10 transition-colors duration-300"></div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="font-serif text-xl font-semibold text-brand-dark dark:text-white mb-2">Stay Tuned</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Exciting packages coming soon</p>
+                    </div>
+                </div>
+                <!-- Package Card 2 -->
+                <div class="group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-800">
+                    <div class="relative h-48 bg-slate-200 dark:bg-slate-800 flex items-center justify-center overflow-hidden">
+                        <i data-lucide="image" class="h-12 w-12 text-slate-400 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="font-serif text-xl font-semibold text-brand-dark dark:text-white mb-2">Stay Tuned</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Exciting packages coming soon</p>
+                    </div>
+                </div>
+                <!-- Package Card 3 -->
+                <div class="group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-800">
+                    <div class="relative h-48 bg-slate-200 dark:bg-slate-800 flex items-center justify-center overflow-hidden">
+                        <i data-lucide="image" class="h-12 w-12 text-slate-400 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="font-serif text-xl font-semibold text-brand-dark dark:text-white mb-2">Stay Tuned</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Exciting packages coming soon</p>
+                    </div>
+                </div>
+                <!-- Package Card 4 -->
+                <div class="group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-800">
+                    <div class="relative h-48 bg-slate-200 dark:bg-slate-800 flex items-center justify-center overflow-hidden">
+                        <i data-lucide="image" class="h-12 w-12 text-slate-400 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="font-serif text-xl font-semibold text-brand-dark dark:text-white mb-2">Stay Tuned</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Exciting packages coming soon</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="py-20 bg-white dark:bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-brand-accent/20 rounded-3xl blur-2xl opacity-50"></div>
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071&auto=format&fit=crop" alt="Our Features" class="relative rounded-2xl shadow-2xl w-full object-cover h-[400px]">
+                </div>
+                <div>
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-dark dark:text-white mb-8">Why Choose Takeoff?</h2>
+                    <div class="space-y-8">
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-brand-accent/10 flex items-center justify-center text-brand-accent">
+                                <i data-lucide="trending-up" class="h-6 w-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-brand-dark dark:text-white mb-2">Cost-effective Advertisements</h3>
+                                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">With the free plan, you can advertise your rental without any upfront costs, maximizing your reach and ROI.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-brand-accent/10 flex items-center justify-center text-brand-accent">
+                                <i data-lucide="globe" class="h-6 w-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-brand-dark dark:text-white mb-2">Access to Millions</h3>
+                                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Millions of people are searching for unique places to stay around the world. Get your property in front of the right audience.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-brand-accent/10 flex items-center justify-center text-brand-accent">
+                                <i data-lucide="shield-check" class="h-6 w-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-brand-dark dark:text-white mb-2">Safe and Simple</h3>
+                                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Takeoff provides a safe and easy way to make bookings and payments online, with secure transactions and 24/7 support.</p>
+                            </div>
+                        </div
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-slate-300 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Brand & Partner -->
+                <div class="lg:col-span-1">
+                    <div class="flex items-center gap-2 mb-6">
+                        <i data-lucide="plane-takeoff" class="h-8 w-8 text-brand-accent"></i>
+                        <span class="font-serif text-2xl font-bold text-white tracking-tight">TAKEOFF</span>
+                    </div>
+                    <div class="mb-6">
+                        <img src="https://www.takeoff.sa/assets/images/iata.svg" alt="IATA Partner" class="h-12 opacity-80 hover:opacity-100 transition-opacity bg-white/10 rounded p-2">
+                    </div>
+                </div>
+
+                <!-- Social Media -->
+                <div>
+                    <h4 class="font-bold text-white text-lg mb-6">Social Media</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="flex items-center gap-3 hover:text-brand-accent transition-colors"><i data-lucide="instagram" class="h-5 w-5"></i> Instagram</a></li>
+                        <li><a href="#" class="flex items-center gap-3 hover:text-brand-accent transition-colors"><i data-lucide="facebook" class="h-5 w-5"></i> Facebook</a></li>
+                        <li><a href="#" class="flex items-center gap-3 hover:text-brand-accent transition-colors"><i data-lucide="twitter" class="h-5 w-5"></i> Twitter / X</a></li>
+                        <li><a href="#" class="flex items-center gap-3 hover:text-brand-accent transition-colors"><i data-lucide="linkedin" class="h-5 w-5"></i> LinkedIn</a></li>
+                        <li><a href="#" class="flex items-center gap-3 hover:text-brand-accent transition-colors"><i data-lucide="youtube" class="h-5 w-5"></i> YouTube</a></li>
+                        <li><a href="#" class="flex items-center gap-3 hover:text-brand-accent transition-colors"><i data-lucide="message-circle" class="h-5 w-5"></i> WhatsApp</a></li>
+                    </ul>
+                </div>
+
+                <!-- Information -->
+                <div>
+                    <h4 class="font-bold text-white text-lg mb-6">Information</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-brand-accent transition-colors">Terms & Conditions</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition-colors">FAQ</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition-colors">Cookie Settings</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Us -->
+                <div>
+                    <h4 class="font-bold text-white text-lg mb-6">Contact Us</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="mail" class="h-5 w-5 text-brand-accent mt-0.5"></i>
+                            <a href="/cdn-cgi/l/email-protection#2e5d5b5e5e415c5a6e5a4f454b414848005d4f" class="hover:text-brand-accent transition-colors"><span class="__cf_email__" data-cfemail="36454346465944427642575d53595050184557">[email&#160;protected]</span></a>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="phone" class="h-5 w-5 text-brand-accent mt-0.5"></i>
+                            <a href="tel:+966112424244" class="hover:text-brand-accent transition-colors">+966 11 242 4244</a>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="h-5 w-5 text-brand-accent mt-0.5"></i>
+                            <span>Riyadh, Saudi Arabia</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Licenses & Bottom Bar -->
+            <div class="border-t border-slate-800 pt-8 mt-8">
+                <div class="flex flex-wrap justify-center md:justify-between items-center gap-6 mb-8">
+                    <div class="flex items-center gap-4">
+                        <img src="https://www.takeoff.sa/assets/images/Logo_Ministry_of_Commerce.svg" alt="Ministry of Commerce" class="h-16 opacity-70 hover:opacity-100 transition-opacity bg-white rounded p-2">
+                        <div class="text-sm">
+                            <p class="text-slate-400">CR Number:</p>
+                            <p class="font-bold text-white">1010664317</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <img src="https://www.takeoff.sa/assets/images/ministry-of-tourism.svg" alt="Ministry of Tourism" class="h-16 opacity-70 hover:opacity-100 transition-opacity bg-white rounded p-2">
+                        <div class="text-sm">
+                            <p class="text-slate-400">License No:</p>
+                            <p class="font-bold text-white">73203264</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <img src="https://www.takeoff.sa/assets/images/vat.svg" alt="VAT" class="h-16 opacity-70 hover:opacity-100 transition-opacity bg-white rounded p-2">
+                        <div class="text-sm">
+                            <p class="text-slate-400">VAT Number:</p>
+                            <p class="font-bold text-white">310757910200003</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center text-sm text-slate-500">
+                    <p>&copy; 2026 Takeoff Travel Agency. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookie Banner -->
+    <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shadow-2xl p-4 md:p-6 z-50 transform translate-y-0 transition-transform duration-500">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex-1 text-center md:text-left">
+                <p class="text-sm text-slate-600 dark:text-slate-300">
+                    We use cookies to improve your experience and analyze traffic. Essential cookies are always active. Analytics cookies help us improve our services. 
+                    <a href="#" class="text-brand-accent hover:underline font-medium">Learn more in our Privacy Policy</a>
+                </p>
+            </div>
+            <div class="flex gap-3">
+                <button onclick="document.getElementById('cookie-banner').style.transform='translateY(100%)'" class="px-6 py-2.5 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-full text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                    Reject All
+                </button>
+                <button onclick="document.getElementById('cookie-banner').style.transform='translateY(100%)'" class="px-6 py-2.5 bg-brand-accent hover:bg-brand-accentHover text-white rounded-full text-sm font-semibold shadow-lg transition-colors">
+                    Accept All
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Dark mode toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        
+        // Check for saved theme preference or default to light
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+        } else {
+            html.classList.remove('dark');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            if (html.classList.contains('dark')) {
+                localStorage.theme = 'dark';
+            } else {
+                localStorage.theme = 'light';
+            }
+        });
+
+        // Header scroll effect
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"75124c326cb447fe934cde04713ae013","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
